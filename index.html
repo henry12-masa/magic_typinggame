@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魔法詠唱タイピング</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #2e1065, #020617 70%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .ad-box {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      width: 300px;
+      min-height: 250px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 8px;
+      z-index: 10;
+    }
+
+    .game {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px #a855f7;
+    }
+
+    .status {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 14px 22px;
+      min-width: 120px;
+      box-shadow: 0 0 20px rgba(168,85,247,0.25);
+    }
+
+    .circle {
+      width: 260px;
+      height: 260px;
+      margin: 25px auto;
+      border-radius: 50%;
+      border: 4px solid #c084fc;
+      box-shadow:
+        0 0 25px #a855f7,
+        inset 0 0 35px rgba(168,85,247,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 12s linear infinite;
+      position: relative;
+    }
+
+    .circle::before,
+    .circle::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,255,255,0.5);
+    }
+
+    .circle::before {
+      width: 190px;
+      height: 190px;
+    }
+
+    .circle::after {
+      width: 120px;
+      height: 120px;
+    }
+
+    .rune {
+      font-size: 56px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%,100% { text-shadow: 0 0 12px #fff; }
+      50% { text-shadow: 0 0 35px #f0abfc; }
+    }
+
+    .spell {
+      font-size: 30px;
+      margin: 20px auto;
+      padding: 18px;
+      max-width: 760px;
+      background: rgba(15,23,42,0.75);
+      border-radius: 18px;
+      line-height: 1.6;
+      letter-spacing: 1px;
+    }
+
+    .done {
+      color: #22c55e;
+    }
+
+    .current {
+      background: #facc15;
+      color: #111827;
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    input {
+      width: min(760px, 90%);
+      padding: 18px;
+      font-size: 22px;
+      border-radius: 14px;
+      border: none;
+      outline: none;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,255,255,0.2);
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 24px;
+      min-height: 32px;
+    }
+
+    button {
+      margin-top: 22px;
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(236,72,153,0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .effect {
+      animation: burst 0.45s ease;
+    }
+
+    @keyframes burst {
+      0% { box-shadow: 0 0 20px #a855f7; }
+      50% { box-shadow: 0 0 80px #facc15, inset 0 0 60px #f0abfc; }
+      100% { box-shadow: 0 0 25px #a855f7; }
+    }
+
+    @media (max-width: 900px) {
+      .ad-box {
+        position: static;
+        width: auto;
+        margin: 10px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .circle {
+        width: 210px;
+        height: 210px;
+      }
+
+      .spell {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ad-box">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+       crossorigin="anonymous"></script>
+    <!-- チェス -->
+    <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8398161859137802"
+       data-ad-slot="5599163841"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+    <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+  <main class="game">
+    <h1>魔法詠唱タイピング</h1>
+    <p>詠唱文を正確に入力して魔法を発動しよう</p>
+
+    <div class="status">
+      <div class="card">スコア<br><strong id="score">0</strong></div>
+      <div class="card">コンボ<br><strong id="combo">0</strong></div>
+      <div class="card">残り時間<br><strong id="time">60</strong></div>
+      <div class="card">発動魔法<br><strong id="clear">0</strong></div>
+    </div>
+
+    <div id="magicCircle" class="circle">
+      <div class="rune">✦</div>
+    </div>
+
+    <div id="spell" class="spell"></div>
+
+    <input id="input" type="text" placeholder="ここに詠唱を入力" autocomplete="off" />
+
+    <div id="message" class="message"></div>
+
+    <button onclick="startGame()">ゲーム開始 / リスタート</button>
+  </main>
+
+  <script>
+    const spells = [
+      "hoshi no hikari yo yami wo harai tamae",
+      "honoo no ryuu yo sora wo kakero",
+      "koori no tsubasa yo subete wo shizumero",
+      "kaze no seirei yo michi wo hirake",
+      "daichi no chikara yo ware ni yadori tamae",
+      "tsuki no namida yo inochi wo iyase",
+      "raimei no ken yo teki wo utsu",
+      "mugen no tobira yo ima hirake",
+      "aoi honoo yo kokoro ni tomore",
+      "shirogane no tate yo ware wo mamore",
+      "kurayami no kusari yo toki wo tomeyo",
+      "taiyou no ya yo sora wo tsuranuke",
+      "seinaru kane yo akuma wo harai tamae",
+      "akai hoshi yo kiseki wo okose",
+      "mizu no megami yo nagare wo michibike",
+      "gin no kiba yo yoru wo kirisake",
+      "hikari no hana yo sekai ni sakihokore",
+      "tenkuu no mahoujin yo chikara wo ataeyo",
+      "shinku no tsubasa yo unmei wo koero",
+      "eien no chikai yo tamashii ni hibike"
+    ];
+
+    let currentSpell = "";
+    let score = 0;
+    let combo = 0;
+    let clear = 0;
+    let time = 60;
+    let timer = null;
+    let playing = false;
+
+    const spellEl = document.getElementById("spell");
+    const inputEl = document.getElementById("input");
+    const scoreEl = document.getElementById("score");
+    const comboEl = document.getElementById("combo");
+    const clearEl = document.getElementById("clear");
+    const timeEl = document.getElementById("time");
+    const messageEl = document.getElementById("message");
+    const magicCircle = document.getElementById("magicCircle");
+
+    function startGame() {
+      score = 0;
+      combo = 0;
+      clear = 0;
+      time = 60;
+      playing = true;
+
+      updateStatus();
+      nextSpell();
+      inputEl.value = "";
+      inputEl.disabled = false;
+      inputEl.focus();
+      messageEl.textContent = "詠唱開始！";
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        time--;
+        timeEl.textContent = time;
+
+        if (time <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function nextSpell() {
+      currentSpell = spells[Math.floor(Math.random() * spells.length)];
+      inputEl.value = "";
+      renderSpell();
+    }
+
+    function renderSpell() {
+      const typed = inputEl.value;
+      let html = "";
+
+      for (let i = 0; i < currentSpell.length; i++) {
+        if (i < typed.length) {
+          if (typed[i] === currentSpell[i]) {
+            html += `<span class="done">${currentSpell[i]}</span>`;
+          } else {
+            html += `<span style="color:#ef4444;">${currentSpell[i]}</span>`;
+          }
+        } else if (i === typed.length) {
+          html += `<span class="current">${currentSpell[i]}</span>`;
+        } else {
+          html += currentSpell[i];
+        }
+      }
+
+      spellEl.innerHTML = html;
+    }
+
+    inputEl.addEventListener("input", () => {
+      if (!playing) return;
+
+      const typed = inputEl.value;
+      renderSpell();
+
+      if (!currentSpell.startsWith(typed)) {
+        combo = 0;
+        messageEl.textContent = "詠唱ミス！コンボが切れた";
+        updateStatus();
+        return;
+      }
+
+      messageEl.textContent = "詠唱中...";
+
+      if (typed === currentSpell) {
+        combo++;
+        clear++;
+
+        const point = 100 + combo * 20 + currentSpell.length;
+        score += point;
+
+        messageEl.textContent = `魔法発動！ +${point}点`;
+        magicCircle.classList.remove("effect");
+        void magicCircle.offsetWidth;
+        magicCircle.classList.add("effect");
+
+        updateStatus();
+
+        setTimeout(nextSpell, 500);
+      }
+    });
+
+    function updateStatus() {
+      scoreEl.textContent = score;
+      comboEl.textContent = combo;
+      clearEl.textContent = clear;
+      timeEl.textContent = time;
+    }
+
+    function endGame() {
+      playing = false;
+      clearInterval(timer);
+      inputEl.disabled = true;
+      messageEl.textContent = `終了！スコア ${score} 点 / 発動魔法 ${clear} 回`;
+    }
+
+    inputEl.disabled = true;
+    spellEl.textContent = "ゲーム開始ボタンを押してください";
+  </script>
+
+</body>
+</html>
